@@ -221,3 +221,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Seguridad GCP 
+*service-account*.json
+*credentials*.json
+*-key.json
+application_default_credentials.json
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+
+# Variables de entorno y datos locales
+.env
+.env.*
+*.csv
+*.parquet
+*.jsonl
