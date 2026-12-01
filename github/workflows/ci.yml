@@ -1,0 +1,32 @@
+name: CI - Validacion de Calidad y Tests Beam
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias de Apache Beam
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r tfi/pipeline/requirements.txt pytest flake8
+
+      - name: Verificar estilo de codigo (Linting)
+        run: |
+          flake8 tfi/pipeline --count --select=E9,F63,F7,F82 --show-source --statistics
+
+      - name: Ejecutar pruebas unitarias (TestStream)
+        run: |
+          pytest tfi/pipeline/tests/
